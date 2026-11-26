@@ -237,5 +237,70 @@ class CafeTests(unittest.TestCase):
         self.assertNotIn(b'Place demo order', empty.data)
 
 
+    def test_help_understands_phrases_and_multiple_topics(self):
+        """Everyday wording and multi-topic questions receive relevant help."""
+        cases = [
+            ("What's available?", 'current availability'),
+            ('How much can I spend?', 'Set an optional budget'),
+            ('Can I pick up my order?', 'Pickup is free'),
+            ('Where are my receipts?', 'order number'),
+            ('How do I remove something?', 'setting it to 0'),
+            ('How do I place an order?', 'Place demo order'),
+        ]
+        for question, expected in cases:
+            with self.subTest(question=question):
+                response = self.client.post('/help', data={'question': question})
+                self.assertIn(expected.encode(), response.data)
+        response = self.client.post('/help', data={
+            'question': 'Can I use a discount and stay within a budget for delivery?'
+        })
+        for expected in [b'10% off', b'Set an optional budget', b'$3.99']:
+            self.assertIn(expected, response.data)
+        response = self.client.post('/help', data={'question': 'Does a codeword count?'})
+        self.assertIn(b'Try asking about budget', response.data)
+
+    def test_live_preview_does_not_save_or_checkout(self):
+        """Automatic previews use current choices without writing orders or settings."""
+        self.add()
+        response = self.client.post('/cart-preview', data={
+            'fulfillment': 'delivery', 'discount_code': 'CAFE10', 'budget': '10',
+        })
+        self.assertEqual(response.status_code, 200)
+        preview = response.get_json()['preview_html']
+        self.assertIn('$8.41', preview)
+        self.assertIn('$1.59', preview)
+        self.assertEqual(data.load_data()['orders'], [])
+        self.assertEqual(data.load_data()['menu'][0]['stock'], 50)
+        with self.client.session_transaction() as browser:
+            self.assertNotIn('settings', browser)
+            self.assertEqual(browser['cart'], {'1': 1})
+
+    def test_live_preview_validation_and_budget(self):
+        """Bad settings cannot produce a plausible total; overspending is visible."""
+        self.add()
+        for settings in [{'budget': '-1'}, {'fulfillment': 'invalid'},
+                         {'discount_code': 'invalid'}, {'instructions': 'x' * 301}]:
+            response = self.client.post('/cart-preview', data=settings)
+            self.assertEqual(response.status_code, 400)
+            result = response.get_json()
+            self.assertTrue(result['error'])
+            self.assertIn('role="alert"', result['preview_html'])
+            self.assertNotIn('$4.91', result['preview_html'])
+        response = self.client.post('/cart-preview', data={'budget': '1'})
+        self.assertIn('Budget exceeded', response.get_json()['preview_html'])
+        self.assertEqual(data.load_data()['orders'], [])
+
+    def test_ordering_guidance_and_direct_help(self):
+        """Customers can find instructions from home and all main pages."""
+        home = self.client.get('/').get_data(as_text=True)
+        self.assertIn('From menu to receipt.', home)
+        for path in ['/', '/menu', '/cart', '/report', '/story']:
+            page = self.client.get(path).get_data(as_text=True)
+            self.assertRegex(page, r'<a href="/(?:help|contact)"[^>]*>Help</a>')
+        help_page = self.client.get('/help').get_data(as_text=True)
+        self.assertIn('Why digital ordering?', help_page)
+        self.assertIn('Suggested questions', help_page)
+
+
 if __name__ == '__main__':
     unittest.main()

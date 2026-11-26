@@ -1,23 +1,31 @@
-# AI assistance disclosure
+# My AI Assistance Disclosure
 
-Session date: November 6, 2026. Students should review this log and add their names, verification notes, and any additional AI use before submission.
+**Initial session:** November 6, 2026
 
-The assistant read the supplied request and existing Python, HTML, and CSS. It wrote or revised:
+**Latest documented revision:** November 26, 2026
 
-1. `app.py`: navigation routes, safe form handling, settings/checkout POST routes, persistent receipts, help, and report responses.
-2. `logic.py`: integer-cents arithmetic, quantity/stock/budget/discount validation, saved order creation, report filters and sorting, and offline FAQ matching.
-3. `data.py`: converted existing menu prices to integer cents and added JSON persistence with temporary-file replacement.
-4. Templates: shared base navigation and totals partial; updated homepage/menu/cart/receipt; added help, story, and report pages.
-5. Styling: retained original cafe CSS/images, removed online font imports for offline use, and added small shared styles. Images were not generated or researched.
-6. Documentation: README, requirements, gitignore, this disclosure, demo notes, test results, and complete-file review document.
-7. Verification: standard-library tests using Flask's test client and isolated JSON storage, including edge cases and persistence checks.
+**Project:** Rendezvous Cafe — FBLA Introduction to Programming
 
-The assistant installed Flask 3.1.2 into a local virtual environment for verification. Flask was already the project's intended dependency; no new application libraries were introduced.
+I used AI assistance to develop, refine, document, and test my Python Flask café ordering application. This project includes AI-assisted code and documentation; I am not presenting it as entirely written without assistance.
 
-The assistant did not verify image/font ownership, official judging rules, or a real cafe's address/contact information. It removed invented pickup-location claims. Credits requiring student research are explicitly marked in README.
+## How I used AI
 
-Students must read the code, explain its functions and limitations in their own words, and accurately disclose assistance under their competition's rules. Do not describe this code as entirely student-written.
+- **Backend and logic:** I used AI help with Flask routes, input validation, cart management, price calculations, discounts, inventory checks, budget limits, checkout, saved receipts, and sales reports.
+- **Interface:** I used AI help with HTML templates, CSS organization, responsive layouts, navigation, quantity controls, ordering instructions, and live total previews.
+- **Help guide:** I used AI help to expand the offline guide from basic keyword matching to ranked word and phrase matching, including questions about several topics.
+- **Testing:** I used AI to write and run automated regression checks and browser checks. These checks used temporary storage rather than my demonstration orders.
+- **Documentation:** I used AI help to organize setup instructions, presentation notes, test results, design notes, this disclosure, and the image-credit checklist.
 
-## Follow-up styling revision
+## What the checks show
 
-At the students’ request, AI consolidated overlapping CSS into shared theme and form styles, chose offline Georgia/system fonts, standardized spacing and buttons, simplified responsive menu/cart layouts, connected the receipt stylesheet, and added current-page navigation styling. The existing color palette and images were retained. All 12 test groups passed again; no browser visual inspection was available.
+My current automated suite has 19 passing tests. AI-assisted browser verification covered live totals, invalid inputs, rapid changes, network-failure recovery, help suggestions, and keyboard navigation. A separate CSS review measured 44 page/viewport combinations and inspected tablet screenshots. I keep the details and limits in TEST_RESULTS.md.
+
+Earlier project notes recorded 12 and then 15 passing tests. Those counts describe earlier revisions rather than my current suite.
+
+## My image credits
+
+I found the product photos on Pexels and the hero image through Google Images. I still need to document the exact photo pages, photographers, and the hero image's original source and permission. I also need to establish the logo's origin. I track these unresolved details in IMAGE_CREDITS.md and do not claim they have been verified.
+
+## My responsibility before submission
+
+I am responsible for reviewing the code, understanding how it works, checking the results on my presentation computer, and explaining my decisions in my own words. AI-assisted checks do not replace that review. I also need to confirm the applicable competition rules and complete my external-resource credits before submission.

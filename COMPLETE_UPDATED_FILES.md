@@ -1,6 +1,6 @@
 # Complete updated files
 
-Full review copies of every changed or added source and documentation file, one file at a time. This generated document is excluded from its own contents. The actual project files are ready to run.
+> My source review archive: the code snapshots below describe earlier revisions and may be outdated. I use the actual source files for current code. I refreshed the Markdown excerpts on November 26, 2026 to match my current documentation and first-person narration; they are not historical copies. I should not copy old source snapshots over my current files.
 
 ## Batch 1 — Web pages and working controls
 
@@ -609,7 +609,7 @@ section > h2:not(:first-child) { margin-top: 32px; }
 
 ````
 
-**What changed and why:** Navigation and feedback are shared across pages. Forms now submit real quantities, fulfillment, instructions, discounts, and budgets. Existing photos and cafe styling remain; external font imports were removed so pages work offline.
+**Why these changes matter for my project:** Navigation and feedback are shared across pages. Forms now submit real quantities, fulfillment, instructions, discounts, and budgets. Existing photos and cafe styling remain; external font imports were removed so pages work offline.
 
 ## Batch 2 — Validated ordering, storage, and reports
 
@@ -1230,7 +1230,7 @@ if __name__ == '__main__':
 
 ````
 
-**What changed and why:** Routes delegate decisions to business logic. Prices use cents. Checkout checks stock and budget, saves orders with inventory, and redirects to a permanent receipt. Reports and keyword help use ordinary lists, dictionaries, loops, and functions. Tests cover the requested edge cases with isolated files.
+**Why these changes matter for my project:** Routes delegate decisions to business logic. Prices use cents. Checkout checks stock and budget, saves orders with inventory, and redirects to a permanent receipt. Reports and keyword help use ordinary lists, dictionaries, loops, and functions. Tests cover the requested edge cases with isolated files.
 
 ## Batch 3 — Setup, disclosure, and presentation preparation
 
@@ -1239,9 +1239,11 @@ if __name__ == '__main__':
 ````markdown
 # Rendezvous Cafe
 
-A Python + Flask + Jinja local-business digital ordering demonstration for FBLA Introduction to Programming, 2026–27. Plain CSS supplies the existing cafe appearance. No JavaScript or online service is needed. The concept is set in Cumming, Georgia; this is a simulation, with no payments or real fulfillment.
+My project, Rendezvous Cafe, is a Python + Flask + Jinja local-business digital ordering demonstration for FBLA Introduction to Programming, 2026–27. Plain CSS supplies the café appearance. Local JavaScript adds quantity buttons and automatic total previews. All ordering forms also work without JavaScript, and no external online service is required after installation. I set my café concept in Cumming, Georgia. My application is a simulation, with no payments or real fulfillment.
 
 ## Install and run
+
+To run my project locally:
 
 1. Install Python 3.10 or newer.
 2. Open a terminal in this project folder.
@@ -1255,27 +1257,32 @@ Optional: set environment variable `CAFE_SECRET_KEY` to a private random string 
 
 ## Features and topic mapping
 
+My application addresses the assigned topic in these ways:
+
 - Browse and search lists of product dictionaries by name/category. Sold-out labels and available stock explain limits.
 - Manage session cart quantities (1–10 each; update to 0 or remove). Server checks both whole-number format and meaningful limits even if browser checks are bypassed.
-- Save pickup/delivery settings, a 300-character instructions note, optional budget, and CAFE10 discount. Saving updates the preview; checkout uses the form's current values.
+- Save pickup/delivery settings, a 300-character instructions note, optional budget, and CAFE10 discount. Totals refresh automatically as these choices change. Update total remains available as a manual fallback. Checkout always validates the form's current values.
 - Integer cents avoid floating-point money errors. CAFE10 subtracts 10% of subtotal, then 7% demonstration tax applies to discounted items. Delivery adds 399 cents after tax. Percentage results round half a cent upward. These are project rules, not a claim about Georgia tax law.
 - Checkout checks stock again, blocks overspending, subtracts inventory, and stores one JSON snapshot containing order details and stock. POST redirects to a numbered receipt so refresh cannot submit a purchase.
 - Sales Report filters inclusive dates and category, sorts item sales by gross revenue or quantity, identifies the best seller by quantity, and lists current stock of 5 or fewer.
 - Category filtering selects matching orders. Summary revenue is their complete checkout totals. Item revenue covers only matching items, before discount/tax/fees; labels explain this distinction.
-- Help & Contact contains instructions, the event-topic explanation, and offline FAQ keyword matching with a helpful fallback. Our Story explains the student concept without invented business claims.
+- Help & Contact contains instructions, the event-topic explanation, and offline help that ranks keyword and phrase matches, answers up to three matching topics, and suggests supported topics when no match is found. The Our Story page explains my café concept without invented business claims.
 
 ## Project structure
+
+I organize my project into these files:
 
 - `app.py`: Flask routes, forms, session access, template responses.
 - `logic.py`: validation, search, quantities, cents totals, checkout, report analysis, FAQ rules.
 - `data.py`: starting menu dictionaries and JSON read/write functions.
-- `templates/base.html`: shared navigation and feedback; other templates supply page content. `_totals.html` shares cost labels.
+- `templates/base.html`: shared navigation and feedback; other templates supply page content. `_totals.html` shares cost labels; `_order_preview.html` shares total and budget feedback between ordinary page loads and live previews.
 - `static/`: existing CSS/photos plus `features.css` for new controls. Font imports removed for offline operation; system serif/sans-serif fonts are used.
-- `script.js`: intentionally unused explanatory comment; no broken script request.
+- `static/ordering.js`: quantity controls, automatic total previews, unsaved-quantity feedback, and navigation keyboard handling. The root `script.js` is a legacy file and is not loaded.
 - `cafe_data.json`: created on the first successful order, never required for first launch. Keep this file to preserve sales and inventory. Back it up before changing it. Invalid JSON raises an error instead of silently resetting history.
 - `test_app.py`: standard-library unittest + Flask test client; isolated temporary data.
 - `DEMO_NOTES.md`, `AI_Use.md`, `TEST_RESULTS.md`: presentation preparation, disclosure, validation evidence.
-- `COMPLETE_UPDATED_FILES.md`: complete review copies of changed source/documentation files, organized by batch.
+- `IMAGE_CREDITS.md`: per-file image-source status and credits still needed.
+- `COMPLETE_UPDATED_FILES.md`: historical source snapshots; use the actual project files for current code.
 
 Run tests with `python -m unittest -v test_app`. Tests never consume real demo stock. To deliberately reset the demonstration, stop the app and move `cafe_data.json` to a backup location before restarting.
 
@@ -1283,13 +1290,13 @@ Run tests with `python -m unittest -v test_app`. Tests never consume real demo s
 
 - Flask 3.1.2: https://flask.palletsprojects.com/ (BSD-3-Clause), only direct dependency.
 - Flask's installed dependencies: Werkzeug (HTTP utilities), Jinja2 (templates), MarkupSafe (escaping), itsdangerous (signed sessions), Click (CLI), Blinker (signals). Their versions are resolved by Flask's package metadata; see `python -m pip freeze` for the installed set. Standard Python modules include json, pathlib, datetime, re, os, secrets, tempfile, and unittest.
-- Existing project HTML/CSS, cafe identity, and photos were supplied by the students' repository. Templates were revised with AI assistance; see AI_Use.md. No external HTML template was added.
-- **STUDENTS MUST COMPLETE BEFORE SUBMISSION:** identify creator/source URL/license or permission for `logo.png`, `hero-image.png`, `homepage.jpg`, and each of the nine product photos in `static/images/`. Identify any original CSS/tutorial/template sources. No image ownership or license has been verified.
-- Original CSS named Fraunces, Inter, and Montserrat through Google Fonts. The revised theme uses Georgia/Times for headings and system sans-serif fonts for text. No external font requests or font files are bundled. If font files are later added, record their source and license here.
+- My repository contains the café identity, HTML/CSS, and image files. I used AI assistance to revise the templates and other parts of the project, as documented in AI_Use.md. These revisions did not add an external HTML template.
+- I found my nine product photos on Pexels and my hero image through Google Images. I still need to document the exact photo pages, creators, hero permission, and logo origin. I track each file in `IMAGE_CREDITS.md`. I do not treat Google as the image creator. I also need to credit any external CSS, tutorial, or template sources I used.
+- An earlier version of my CSS named Fraunces, Inter, and Montserrat through Google Fonts. The current heading stack is Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, then serif. The body stack is Avenir Next, Avenir, Segoe UI, then sans-serif. No external font requests or font files are bundled. If font files are later added, record their source and license here.
 
 ## Known limitations
 
-Single-process local classroom demo only: JSON storage has no multi-worker locking or database transactions. Run one server; simultaneous checkout is outside the supported demo. Reports and numbered receipts have no authentication and are visible to anyone who can access the local server. There is no CSRF protection, payment gateway, address collection, delivery dispatch, refund/cancellation flow, or inventory restocking screen. Delivery is a fee simulation only. Do not enter real personal information. Budget and checkout validation are server-side; settings must be saved to preview changed totals. The FAQ matches exact words, not generative AI. Timestamp uses the computer's local time; dates in reports use that same clock. Inventory and price administration require editing data while stopped. This implementation does not guarantee an FBLA score; students should confirm official event requirements and complete asset credits.
+My current version is a single-process local classroom demo. My JSON storage has no multi-worker locking or database transactions. Run one server; simultaneous checkout is outside the supported demo. Reports and numbered receipts have no authentication and are visible to anyone who can access the local server. There is no CSRF protection, payment gateway, address collection, delivery dispatch, refund/cancellation flow, or inventory restocking screen. Delivery is a fee simulation only. Do not enter real personal information. Budget and checkout validation are server-side. Automatic previews only calculate: they do not save settings, reduce stock, or place orders. Use Update total to save choices or recover if automatic refresh fails. Help ranks whole-word and phrase matches; it is rule-based and may misunderstand unsupported questions. Timestamp uses the computer's local time; dates in reports use that same clock. Inventory and price administration require editing data while stopped. I still need to confirm the official event requirements and complete my asset credits. My implementation and test results do not guarantee an FBLA score.
 
 ````
 
@@ -1318,91 +1325,85 @@ cafe_data.tmp
 ### AI_Use.md
 
 ````markdown
-# AI assistance disclosure
+# My AI Assistance Disclosure
 
-Session date: November 6, 2026. Students should review this log and add their names, verification notes, and any additional AI use before submission.
+**Initial session:** November 6, 2026
 
-The assistant read the supplied request and existing Python, HTML, and CSS. It wrote or revised:
+**Latest documented revision:** November 26, 2026
 
-1. `app.py`: navigation routes, safe form handling, settings/checkout POST routes, persistent receipts, help, and report responses.
-2. `logic.py`: integer-cents arithmetic, quantity/stock/budget/discount validation, saved order creation, report filters and sorting, and offline FAQ matching.
-3. `data.py`: converted existing menu prices to integer cents and added JSON persistence with temporary-file replacement.
-4. Templates: shared base navigation and totals partial; updated homepage/menu/cart/receipt; added help, story, and report pages.
-5. Styling: retained original cafe CSS/images, removed online font imports for offline use, and added small shared styles. Images were not generated or researched.
-6. Documentation: README, requirements, gitignore, this disclosure, demo notes, test results, and complete-file review document.
-7. Verification: standard-library tests using Flask's test client and isolated JSON storage, including edge cases and persistence checks.
+**Project:** Rendezvous Cafe — FBLA Introduction to Programming
 
-The assistant installed Flask 3.1.2 into a local virtual environment for verification. Flask was already the project's intended dependency; no new application libraries were introduced.
+I used AI assistance to develop, refine, document, and test my Python Flask café ordering application. This project includes AI-assisted code and documentation; I am not presenting it as entirely written without assistance.
 
-The assistant did not verify image/font ownership, official judging rules, or a real cafe's address/contact information. It removed invented pickup-location claims. Credits requiring student research are explicitly marked in README.
+## How I used AI
 
-Students must read the code, explain its functions and limitations in their own words, and accurately disclose assistance under their competition's rules. Do not describe this code as entirely student-written.
+- **Backend and logic:** I used AI help with Flask routes, input validation, cart management, price calculations, discounts, inventory checks, budget limits, checkout, saved receipts, and sales reports.
+- **Interface:** I used AI help with HTML templates, CSS organization, responsive layouts, navigation, quantity controls, ordering instructions, and live total previews.
+- **Help guide:** I used AI help to expand the offline guide from basic keyword matching to ranked word and phrase matching, including questions about several topics.
+- **Testing:** I used AI to write and run automated regression checks and browser checks. These checks used temporary storage rather than my demonstration orders.
+- **Documentation:** I used AI help to organize setup instructions, presentation notes, test results, design notes, this disclosure, and the image-credit checklist.
 
-## Follow-up styling revision
+## What the checks show
 
-At the students’ request, AI consolidated overlapping CSS into shared theme and form styles, chose offline Georgia/system fonts, standardized spacing and buttons, simplified responsive menu/cart layouts, connected the receipt stylesheet, and added current-page navigation styling. The existing color palette and images were retained. All 12 test groups passed again; no browser visual inspection was available.
+My current automated suite has 19 passing tests. AI-assisted browser verification covered live totals, invalid inputs, rapid changes, network-failure recovery, help suggestions, and keyboard navigation. A separate CSS review measured 44 page/viewport combinations and inspected tablet screenshots. I keep the details and limits in TEST_RESULTS.md.
+
+Earlier project notes recorded 12 and then 15 passing tests. Those counts describe earlier revisions rather than my current suite.
+
+## My image credits
+
+I found the product photos on Pexels and the hero image through Google Images. I still need to document the exact photo pages, photographers, and the hero image's original source and permission. I also need to establish the logo's origin. I track these unresolved details in IMAGE_CREDITS.md and do not claim they have been verified.
+
+## My responsibility before submission
+
+I am responsible for reviewing the code, understanding how it works, checking the results on my presentation computer, and explaining my decisions in my own words. AI-assisted checks do not replace that review. I also need to confirm the applicable competition rules and complete my external-resource credits before submission.
 
 ````
 
 ### DEMO_NOTES.md
 
 ````markdown
-# Seven-minute demonstration
+# My seven-minute demonstration
 
-Practice against the final app. Use a fresh backed-up demo data file so Croissant begins with 2 available. Two students can alternate at the marked times. Actual presentation quality and rule compliance remain the students' responsibility.
+I will rehearse this walkthrough with the final app. Before resetting demonstration data, I will back up `cafe_data.json`. My starting data should show two Croissants available so I can demonstrate an inventory limit. I am responsible for meeting the presentation timing and competition rules.
 
-- **0:00–0:40, Student 1:** Introduce the local cafe ordering problem. Show Home and explain that Python/Flask handles the program, Jinja builds pages, and CSS supplies the appearance.
-- **0:40–1:30, Student 1:** Open Help & Contact. Show the topic explanation and instructions. Ask about budget, then an unknown question to demonstrate the offline interactive feature and fallback. Point out consistent navigation.
-- **1:30–2:20, Student 1:** Search Drinks, then Food. Show Cold Brew sold out and Croissant's limited stock. Add two Croissants. Explain browser quantity limits and Python's second check.
-- **2:20–3:10, Student 2:** Open Your Order, change quantities and demonstrate removal. Add a Latte. Enter CAFE10 and a short instruction; save settings. Explain subtotal, discount, tax, and integer cents.
-- **3:10–4:00, Student 2:** Select delivery, save, and show the $3.99 fee. Set a $1 budget and attempt checkout; show the block and removal/pickup suggestions. Raise the budget sufficiently and save.
-- **4:00–4:50, Student 2:** Place an order. Show number, time, instructions, fulfillment and totals. Refresh to show the same receipt. Return to Menu and show decreased Croissant stock.
-- **4:50–5:45, Student 1:** Show Sales Report. Apply today's date, a category filter, and quantity/revenue sorting. Explain gross item sales versus full-order revenue and point out current low stock.
-- **5:45–6:30, Student 2:** Show app.py, logic.py, and data.py. Trace a short request from route to validation to JSON saving. Point to a loop, conditional, function, list, dictionary, and named variable.
-- **6:30–7:00, Both:** Show test results, README setup/credits, and AI disclosure. State that this is an offline demonstration with no real payment or deliveries, and identify one future improvement: a database for concurrent orders.
+- **0:00–0:40:** I will introduce Rendezvous and the local café ordering problem. I will show Home and explain that Python/Flask handles requests, Jinja builds the pages, and CSS controls the appearance.
+- **0:40–1:30:** I will open Help and show the instructions and connection to the assigned topic. I will ask “How much can I spend?”, then a question about budget and delivery together. I will also show the fallback for an unsupported question.
+- **1:30–2:20:** I will browse Drinks and Food, show Cold Brew as sold out, and add two Croissants. I will explain the browser quantity limits and the server's stock checks.
+- **2:20–3:10:** I will open Your Order, change a quantity, demonstrate removal, and add a Latte. I will enter CAFE10 and a short instruction, show the automatic total, and explain the manual Update total fallback and integer-cent calculations.
+- **3:10–4:00:** I will select simulated delivery and show the $3.99 fee. I will set a $1 budget and attempt checkout to demonstrate the budget block. Then I will raise the limit enough to continue.
+- **4:00–4:50:** I will place the demo order and show its number, time, instructions, fulfillment choice, and totals. I will refresh the receipt to show that it does not place another order, then return to the menu to show reduced inventory.
+- **4:50–5:45:** I will open Sales Report, apply date and category filters, and compare quantity and revenue sorting. I will explain gross item revenue, full-order revenue, and low-stock information.
+- **5:45–6:30:** I will show `app.py`, `logic.py`, and `data.py`. I will trace one request through validation and saving, pointing out a loop, conditional, function, list, dictionary, and named variable.
+- **6:30–7:00:** I will show my test results, setup instructions, credits checklist, and AI disclosure. I will explain that this is an offline demonstration with no real payments or deliveries, and that a transactional database would be a future improvement.
 
-## Fifteen likely judge questions
+## My practice answers to likely judge questions
 
-1. **Why three Python files?** Routes handle web requests, logic handles decisions and calculations, and data handles the menu and saved file.
-
-2. **Why store cents?** 459 means $4.59. Integer arithmetic avoids binary floating-point rounding surprises.
-
-3. **How do you calculate tax?** We apply 7% to the discounted subtotal and round half a cent upward using integer division.
-
-4. **What data structures do you use?** Menu and orders are lists of dictionaries. The cart dictionary maps item ID strings to whole-number quantities.
-
-5. **Where is a loop?** We loop over menu items when searching and over ordered items when subtracting stock.
-
-6. **Where is a conditional?** Checkout checks whether the total exceeds the budget and returns an error if it does.
-
-7. **Why validate on the server?** A person can bypass HTML restrictions. Python checks format, limits, current inventory, and budget again.
-
-8. **What happens if stock changes?** Checkout reloads saved inventory and refuses the order if any requested quantity is unavailable.
-
-9. **Why does refreshing a receipt work?** POST saves the order once, then redirects to a GET URL that only reads that order.
-
-10. **Does data survive restart?** Orders and inventory are saved together in cafe_data.json. Session carts survive only if the secret key stays the same.
-
-11. **How does the help box work?** It lowercases the question, extracts words, then checks keyword lists in order. Unknown words produce topic suggestions.
-
-12. **How does the discount work?** CAFE10 selects 10 from a dictionary of percentages. It discounts items before tax and does not discount delivery.
-
-13. **What does the category report mean?** It selects orders containing that category. Summary totals cover whole orders; item sales show only matching items.
-
-14. **What are the limitations?** It is a one-server local demo. A real business needs authentication, a transactional database, CSRF protection, and payment and delivery systems.
-
-15. **How was AI used?** AI revised the code and documentation and wrote tests. Our disclosure lists the changes; we must understand and verify them before presenting.
+1. **Why three Python files?** My routes handle web requests, my logic module handles decisions and calculations, and my data module reads and saves the menu and orders.
+2. **Why store cents?** In my program, 459 means $4.59. Integer arithmetic avoids binary floating-point rounding surprises.
+3. **How do you calculate tax?** My program applies 7% demonstration tax to the discounted subtotal and rounds half a cent upward using integer division.
+4. **What data structures do you use?** My menu and orders are lists of dictionaries. My cart dictionary maps item ID strings to whole-number quantities.
+5. **Where is a loop?** My search loops through menu items, and checkout loops through ordered items when subtracting stock.
+6. **Where is a conditional?** My checkout checks whether the total exceeds the budget and returns an error if it does.
+7. **Why validate on the server?** Browser restrictions can be bypassed, so my Python code checks format, quantity limits, current inventory, and budget again.
+8. **What happens if stock changes?** My checkout reloads inventory and refuses an order if a requested quantity is no longer available.
+9. **Why is receipt refresh safe?** My checkout saves the order and redirects to a GET URL that only reads the saved receipt.
+10. **Does data survive restart?** My orders and inventory are saved in `cafe_data.json`. My session carts survive only if I keep the same secret key.
+11. **How does the help box work?** My guide normalizes punctuation and case, scores whole-word and phrase matches, and returns up to three relevant topics. It suggests supported topics when nothing matches. It does not call an external AI service.
+12. **How does the discount work?** My CAFE10 entry selects a 10% discount from a dictionary. It discounts items before tax and does not discount delivery.
+13. **What does the category report mean?** My report selects orders containing that category. Summary revenue covers those complete orders, while item sales cover only matching items before discounts, tax, and fees.
+14. **What are the limitations?** My project is a single-server local demo. A real business would need authentication, a transactional database, CSRF protection, and real payment and delivery systems.
+15. **How was AI used?** I used AI assistance with code, documentation, and testing. My disclosure explains the scope. I am responsible for understanding and verifying the work before presenting it.
 
 ````
 
 ### TEST_RESULTS.md
 
 ````markdown
-# Test results — November 6, 2026
+# Test results — November 26, 2026
 
-Command: `.venv/bin/python -m unittest -v test_app`
+My automated test command: `.venv/bin/python -m unittest -v test_app`
 
-Final result: **12 test groups passed, 0 failures, 0 errors**. The final run completed in 0.120 seconds using Flask 3.1.2 on Python 3.13. Tests use Flask's test client and temporary JSON files, leaving demo inventory untouched.
+My current project result: **19 tests passed, 0 failures, 0 errors**. My tests use Flask's test client and isolated temporary JSON files, leaving demonstration orders and inventory untouched. JavaScript syntax is checked with `node --check static/ordering.js`.
 
 | Requested behavior | Result |
 | --- | --- |
@@ -1420,15 +1421,18 @@ Final result: **12 test groups passed, 0 failures, 0 errors**. The final run com
 | Receipt refresh | Passed; unchanged receipt, no additional order |
 | Report date/category filters and sorting | Passed; tested distinct quantity/revenue rankings, inclusive dates, invalid dates |
 | Every main navigation destination and static asset | Passed; all return 200 |
-| Unknown help question | Passed; useful fallback; known-topic response also checked |
+| Help phrasing and fallback | Passed; availability, budgets, pickup, receipts, editing, getting started, multi-topic questions, fallback, and HTML escaping |
+| Live total preview | Passed; current discounts, fulfillment fees, budget remaining, and invalid settings; no settings, orders, or inventory are saved |
+| Help discovery and topic explanation | Passed; direct Help navigation, suggested questions, and home-page ordering instructions |
 | Settings preview and rendered checkout actions | Passed |
 | Storage write failure | Passed; cart retained and stock unchanged |
 
-During verification, a shared endpoint name could select the preview URL for the checkout form. It was corrected by giving the settings route its own endpoint name. The final tests explicitly verify both rendered form destinations. The first test run also emitted unclosed static-response warnings; tests now close those responses and the final run has no warnings.
+My AI-assisted browser verification used headless Chrome and passed automatic delivery, discount, and budget updates; invalid-input feedback; rapid edits; simulated network failure followed by the manual Update total fallback; suggested-question submission; and Space/Escape navigation controls. Home, menu, populated cart, help, and reports were checked at 320, 390, 768, and 1440 pixels (20 page/viewport combinations), with no document overflow, broken images, or uncaught browser exceptions. Mobile home/cart/help screenshots were visually reviewed. My browser-check setup used a separate temporary data file, leaving my demonstration orders untouched. My recorded checks do not cover physical devices or other browsers. HTTP tests verify rendered content and business outcomes; they do not establish visual usability by themselves. My app is intended for one local server process; concurrent multi-worker storage remains outside its documented scope.
 
-No browser screenshot or visual layout inspection was performed. HTTP tests verify routes, rendered content, and business outcomes; students should rehearse on the presentation computer and check narrow-screen appearance. The app is designed for one local server process; concurrent multi-worker storage is outside its documented scope.
+
+My CSS follow-up recorded 44 passing page/viewport combinations at 11 widths, including 640/641px and 760/768px breakpoint boundaries. Tablet screenshots were inspected for headline wrapping, category alignment, and checkout column width. The 19-test suite and JavaScript syntax checks also passed after the layout corrections.
 
 ````
 
-**What changed and why:** Setup instructions describe Python and Flask accurately. Credits clearly identify missing information. The AI log discloses this session; demo notes provide a seven-minute walkthrough and fifteen practice questions. Test results state what was and was not verified.
+**Why these changes matter for my project:** Setup instructions describe Python and Flask accurately. Credits clearly identify missing information. My AI disclosure records the assistance; demo notes provide a seven-minute walkthrough and fifteen practice questions. Test results state what was and was not verified.
 

@@ -159,7 +159,7 @@
     }
 }
 
-@media(max-width:760px) {
+@media(max-width:1000px) {
     .cart-container {
         grid-template-columns: 1fr;
         gap: 36px;

@@ -163,7 +163,7 @@
     .menu-grid {
         gap: 28px;
     }
-    .product-heading {
+    .menu-item .product-heading {
         flex-wrap: wrap;
         gap: 4px 12px;
     }
@@ -186,7 +186,7 @@
         grid-template-columns: 155px 1fr;
         gap: 24px;
     }
-    .product-heading {
+    .menu-item .product-heading {
         flex-wrap: nowrap;
     }
     .add-form>button {
@@ -215,10 +215,10 @@
         grid-template-columns: 110px 1fr;
         gap: 16px;
     }
-    .product-heading {
+    .menu-item .product-heading {
         flex-wrap: wrap;
     }
-    .product-heading h3 {
+    .menu-item .product-heading h3 {
         width: 100%;
         font-size: 1.35rem;
     }

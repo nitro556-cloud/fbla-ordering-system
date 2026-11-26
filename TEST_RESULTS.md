@@ -1,8 +1,8 @@
-# Test results — November 6, 2026
+# Test results — November 26, 2026
 
-Command: `.venv/bin/python -m unittest -v test_app`
+My automated test command: `.venv/bin/python -m unittest -v test_app`
 
-Final result: **12 test groups passed, 0 failures, 0 errors**. The final run completed in 0.120 seconds using Flask 3.1.2 on Python 3.13. Tests use Flask's test client and temporary JSON files, leaving demo inventory untouched.
+My current project result: **19 tests passed, 0 failures, 0 errors**. My tests use Flask's test client and isolated temporary JSON files, leaving demonstration orders and inventory untouched. JavaScript syntax is checked with `node --check static/ordering.js`.
 
 | Requested behavior | Result |
 | --- | --- |
@@ -20,10 +20,13 @@ Final result: **12 test groups passed, 0 failures, 0 errors**. The final run com
 | Receipt refresh | Passed; unchanged receipt, no additional order |
 | Report date/category filters and sorting | Passed; tested distinct quantity/revenue rankings, inclusive dates, invalid dates |
 | Every main navigation destination and static asset | Passed; all return 200 |
-| Unknown help question | Passed; useful fallback; known-topic response also checked |
+| Help phrasing and fallback | Passed; availability, budgets, pickup, receipts, editing, getting started, multi-topic questions, fallback, and HTML escaping |
+| Live total preview | Passed; current discounts, fulfillment fees, budget remaining, and invalid settings; no settings, orders, or inventory are saved |
+| Help discovery and topic explanation | Passed; direct Help navigation, suggested questions, and home-page ordering instructions |
 | Settings preview and rendered checkout actions | Passed |
 | Storage write failure | Passed; cart retained and stock unchanged |
 
-During verification, a shared endpoint name could select the preview URL for the checkout form. It was corrected by giving the settings route its own endpoint name. The final tests explicitly verify both rendered form destinations. The first test run also emitted unclosed static-response warnings; tests now close those responses and the final run has no warnings.
+My AI-assisted browser verification used headless Chrome and passed automatic delivery, discount, and budget updates; invalid-input feedback; rapid edits; simulated network failure followed by the manual Update total fallback; suggested-question submission; and Space/Escape navigation controls. Home, menu, populated cart, help, and reports were checked at 320, 390, 768, and 1440 pixels (20 page/viewport combinations), with no document overflow, broken images, or uncaught browser exceptions. Mobile home/cart/help screenshots were visually reviewed. My browser-check setup used a separate temporary data file, leaving my demonstration orders untouched. My recorded checks do not cover physical devices or other browsers. HTTP tests verify rendered content and business outcomes; they do not establish visual usability by themselves. My app is intended for one local server process; concurrent multi-worker storage remains outside its documented scope.
 
-No browser screenshot or visual layout inspection was performed. HTTP tests verify routes, rendered content, and business outcomes; students should rehearse on the presentation computer and check narrow-screen appearance. The app is designed for one local server process; concurrent multi-worker storage is outside its documented scope.
+
+My CSS follow-up recorded 44 passing page/viewport combinations at 11 widths, including 640/641px and 760/768px breakpoint boundaries. Tablet screenshots were inspected for headline wrapping, category alignment, and checkout column width. The 19-test suite and JavaScript syntax checks also passed after the layout corrections.

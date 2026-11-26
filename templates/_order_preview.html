@@ -1,0 +1,13 @@
+{% if totals %}
+    {% include '_totals.html' %}
+    {% if settings.budget is not none %}
+        <p class="budget-state {% if totals.total > settings.budget %}over-budget{% endif %}">
+            Budget remaining: {{ (settings.budget - totals.total)|money }}
+        </p>
+        {% if totals.total > settings.budget %}
+            <p role="alert">Budget exceeded. Reduce quantities, remove an item, or choose pickup. Checkout will block this order.</p>
+        {% endif %}
+    {% endif %}
+{% else %}
+    <p role="alert">{{ preview_error or 'Fix the settings above to calculate your total.' }}</p>
+{% endif %}

@@ -2,39 +2,65 @@
 {% block title %}A little time for coffee{% endblock %}
 {% block page_class %}home-page{% endblock %}
 {% block content %}
-<section class="home-hero">
-<div class="hero-copy">
-<p class="eyebrow">Coffee. A bite. A rendezvous.</p>
-<h1>Make time<br>to <em>meet.</em>
-</h1>
-<p class="hero-description">A coffee for you. Something to share.<br>Find your next café order at Rendezvous.</p>
-<a class="button" href="{{ url_for('menu_page') }}">Explore the menu <span aria-hidden="true">↗</span>
-</a>
-<p class="hero-note">Browse, choose, and make it your order.</p>
-</div>
-<figure class="hero-photo">
-<img src="{{ url_for('static', filename='images/hero-image.png') }}" alt="A cup of coffee on a sunlit green table" fetchpriority="high">
-<figcaption>
-<span>rendezvous café</span>
-<span>A moment at the table.</span>
-</figcaption>
-</figure>
-</section>
-<section class="home-menu">
-<div>
-<p class="eyebrow">At the café</p>
-<h2>What are you<br>in the mood for?</h2>
-<p>Start with a drink, or find a bite to go with it.</p>
-</div>
-<a class="category-preview" href="{{ url_for('menu_page', category='Drinks') }}">
-<img src="{{ url_for('static', filename='images/latte.jpg') }}" alt="Latte" loading="lazy">
-<span>Drinks <span aria-hidden="true">↗</span>
-</span>
-</a>
-<a class="category-preview" href="{{ url_for('menu_page', category='Food') }}">
-<img src="{{ url_for('static', filename='images/croissant.jpg') }}" alt="Croissant" loading="lazy">
-<span>Food <span aria-hidden="true">↗</span>
-</span>
-</a>
-</section>
+    <section class="home-hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Coffee. A bite. A rendezvous.</p>
+            <h1>
+                Make time<br>to <em>meet.</em>
+            </h1>
+            <p class="hero-description">
+                A coffee for you. Something to share.<br>Find your next café order at Rendezvous.
+            </p>
+            <a class="button" href="{{ url_for('menu_page') }}">Explore the menu <span aria-hidden="true">↗</span>
+            </a>
+            <p class="hero-note">
+                New here? <a href="{{ url_for('contact_page') }}">See how ordering works</a>.
+            </p>
+        </div>
+        <figure class="hero-photo">
+            <img src="{{ url_for('static', filename='images/hero-image.png') }}" alt="A cup of coffee on a sunlit green table" fetchpriority="high">
+            <figcaption>
+                <span>rendezvous café</span>
+                <span>A moment at the table.</span>
+            </figcaption>
+        </figure>
+    </section>
+    <section class="home-menu">
+        <div>
+            <p class="eyebrow">At the café</p>
+            <h2>
+                What are you<br> in the mood for?
+            </h2>
+            <p>Start with a drink, or find a bite to go with it.</p>
+        </div>
+        <a class="category-preview" href="{{ url_for('menu_page', category='Drinks') }}">
+            <img src="{{ url_for('static', filename='images/latte.jpg') }}" alt="Latte" loading="lazy">
+            <span>Drinks <span aria-hidden="true">↗</span>
+            </span>
+        </a>
+        <a class="category-preview" href="{{ url_for('menu_page', category='Food') }}">
+            <img src="{{ url_for('static', filename='images/croissant.jpg') }}" alt="Croissant" loading="lazy">
+            <span>Food <span aria-hidden="true">↗</span>
+            </span>
+        </a>
+    </section>
+    <section class="home-guide" aria-labelledby="home-guide-title">
+        <div>
+            <p class="eyebrow">Ordering at Rendezvous</p>
+            <h2 id="home-guide-title">From menu to receipt.</h2>
+            <p>Browse food and drinks, manage your order, and review the full total before checkout. Stock checks and an optional budget help you choose.</p>
+            <p class="guide-link"><a href="{{ url_for('contact_page') }}">Ask the interactive ordering guide</a></p>
+        </div>
+        <ol>
+            <li>
+                <strong>Browse & choose.</strong> Search the menu and add items within available stock.
+            </li>
+            <li>
+                <strong>Review your order.</strong> Edit quantities, choose pickup or simulated delivery, and check your total.
+            </li>
+            <li>
+                <strong>Keep your receipt.</strong> Place a demo order and find it again in order history.
+            </li>
+        </ol>
+    </section>
 {% endblock %}
