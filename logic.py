@@ -1,6 +1,8 @@
 """Menu search, cart validation, order totals, sales reports, and help rules."""
 from datetime import date, datetime
+from operator import itemgetter
 import re
+
 from data import load_data, save_data
 
 DISCOUNTS = {"CAFE10": 10}
@@ -98,21 +100,16 @@ def money(cents):
 
 def find_item(menu, item_id):
     """Find an item by its submitted ID in a menu list; return item or None."""
-    for item in menu:
-        if str(item["id"]) == str(item_id):
-            return item
-    return None
+    return next((item for item in menu if str(item["id"]) == str(item_id)), None)
 
 
 def search_menu(menu, query):
     """Search menu names and categories using text; return matching items."""
     query = query.strip().lower()
-    results = []
-    for item in menu:
-        searchable_text = f"{item['name']} {item['category']}".lower()
-        if query in searchable_text:
-            results.append(item)
-    return results
+    return [
+        item for item in menu
+        if query in f"{item['name']} {item['category']}".lower()
+    ]
 
 
 def change_quantity(cart, menu, item_id, quantity_text, adding=False):
@@ -148,9 +145,7 @@ def get_cart_items(cart, menu):
     for item in menu:
         quantity = cart.get(str(item["id"]), 0)
         if quantity > 0:
-            entry = dict(item)
-            entry["quantity"] = quantity
-            items.append(entry)
+            items.append({**item, "quantity": quantity})
     return items
 
 
@@ -208,8 +203,9 @@ def place_order(cart, settings):
     state = load_data()
     if not cart:
         return None, "Your cart is empty. Add an item before checkout."
+    menu_by_id = {str(item["id"]): item for item in state["menu"]}
     for item_id, quantity in cart.items():
-        item = find_item(state["menu"], item_id)
+        item = menu_by_id.get(str(item_id))
         if item is None or type(quantity) is not int or quantity < 1 or quantity > 10:
             return None, "Your cart contains an invalid item or quantity. Please update it."
         if quantity > item["stock"]:
@@ -226,7 +222,7 @@ def place_order(cart, settings):
         **settings,
     }
     for item in items:
-        find_item(state["menu"], item["id"])["stock"] -= item["quantity"]
+        menu_by_id[str(item["id"])]["stock"] -= item["quantity"]
     state["orders"].append(order)
     try:
         save_data(state)
@@ -298,13 +294,9 @@ def build_report(orders, menu, filters):
             selected.append(order)
             revenue += order["total"]
     rows = list(sales.values())
-    if sort == "quantity":
-        rows.sort(key=sales_quantity, reverse=True)
-    else:
-        rows.sort(key=sales_revenue, reverse=True)
-    best = None
-    if rows:
-        best = max(rows, key=sales_quantity)
+    sort_key = itemgetter("quantity" if sort == "quantity" else "revenue")
+    rows.sort(key=sort_key, reverse=True)
+    best = max(rows, key=itemgetter("quantity"), default=None)
     low_stock = []
     for item in menu:
         if item["stock"] <= 5 and (not category or item["category"] == category):
@@ -317,13 +309,3 @@ def build_report(orders, menu, filters):
         "low_stock": low_stock,
     }
     return report, None
-
-
-def sales_quantity(row):
-    """Read a sales row dictionary and return its quantity for sorting."""
-    return row["quantity"]
-
-
-def sales_revenue(row):
-    """Read a sales row dictionary and return its gross cents for sorting."""
-    return row["revenue"]

@@ -72,11 +72,13 @@ def add_to_cart():
         item = find_item(menu, item_id)
         flash(f"Added {int(quantity)} × {item['name']} to your order.", "success")
 
-    return redirect(url_for(
-        "menu_page",
-        q=request.form.get("q", ""),
-        category=request.form.get("category", ""),
-    ))
+    return redirect(
+        url_for(
+            "menu_page",
+            q=request.form.get("q", ""),
+            category=request.form.get("category", ""),
+        )
+    )
 
 
 @app.route("/cart")
@@ -146,7 +148,10 @@ def checkout():
         flash(error, "error")
         items = get_cart_items(session.get("cart", {}), load_data()["menu"])
         return render_template(
-            "cart.html", cart_items=items, settings=settings, totals=None,
+            "cart.html",
+            cart_items=items,
+            settings=settings,
+            totals=None,
         ), 400
 
     session["settings"] = settings
@@ -186,7 +191,10 @@ def report_page():
     report, error = build_report(state["orders"], state["menu"], request.args)
     status = 400 if error else 200
     return render_template(
-        "report.html", report=report, error=error, filters=request.args,
+        "report.html",
+        report=report,
+        error=error,
+        filters=request.args,
     ), status
 
 
