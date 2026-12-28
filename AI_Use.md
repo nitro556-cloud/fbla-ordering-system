@@ -22,7 +22,7 @@ My current automated suite has 19 passing tests. AI-assisted browser verificatio
 
 Earlier project notes recorded 12 and then 15 passing tests. Those counts describe earlier revisions rather than my current suite.
 
-## My image credits
+## My image credit
 
 I found the product photos on Pexels and the hero image through Google Images. I still need to document the exact photo pages, photographers, and the hero image's original source and permission. I also need to establish the logo's origin. I track these unresolved details in IMAGE_CREDITS.md and do not claim they have been verified.
 
